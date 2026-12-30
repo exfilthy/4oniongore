@@ -133,6 +133,27 @@ const allIssues=()=>[s?.draft,s?.latest,...s?.recent||[]].filter(Boolean)
 const issue=()=>allIssues().find(x=>x.id===selected)||allIssues()[0]
 const rating=a=>edits.get(norm(a))?.value??s?.ratings[norm(a)]?.value??100
 const cover=()=>s?.cover?.startsWith('data:image/jpeg;base64,')?s.cover:'cover.svg'
+const guide=repo+'#iphone'
+function phoneData(){
+  const pick=issue()
+  if(!pick || pick.mode!=='links' || pick.playlistId || pick.date!==date()) return null
+  const data=pick.id===s.draft?.id?s.trial:pick.id===s.latest?.id?s.phone:null
+  return data?.date===pick.date && data.tracks?.length ? data : null
+}
+function phoneDialog(){
+  const data=phoneData()
+  if(!data) throw Error('Обновите данные и выберите сегодняшний выпуск.')
+  const trial=issue().id===s.draft?.id
+  const url='shortcuts://run-shortcut?name=4oniongore&input=text&text='+encodeURIComponent(JSON.stringify(data))
+  modal(trial?'Проверка на iPhone':'Создать на iPhone',
+    '<p><b>'+esc(data.name)+'</b> · Треков для поиска — '+data.count+'.</p>'+
+    '<p>Один раз соберите команду «4oniongore» в приложении «Быстрые команды». Она проверит ID песен и создаст плейлист в «Музыке».</p>'+
+    '<p>'+external(guide,'Настроить без Apple Developer')+'</p>'+
+    (trial?'<p>Это проба с отдельным названием. Черновик останется в панели.</p>':
+      '<p>Если этот выпуск уже есть в «Музыке», повторный запуск может создать копию.</p>')+
+    '<div class="actions"><a id="shortcut" class="button primary" href="'+esc(url)+'">Запустить команду</a></div>'+
+    '<p class="sub">Откройте панель в Safari на iPhone. В команду передаются название, дата, описание, количество и ID песен. Проверьте результат в «Музыке».</p>')
+}
 function ratio(tracks){
   const values=tracks?Object.keys(groups).map(g=>tracks.filter(t=>t.group===g).length):[21,10,4]
   return `<section class="composition"><div class="row"><h2>${tracks?'Состав выпуска':'План выпуска'}</h2><span>${tracks?tracks.length+' из 35':'До 35 треков'}</span></div>
@@ -158,6 +179,7 @@ function today(){
   else if(valid) actions=(pick.tracks.length?button('publish','Опубликовать','play','primary'):'')+button('rebuild','Пересобрать','shuffle')
   else if(!done && s.checks.brainz?.ok && s.checks.apple?.ok) actions=button('draft','Собрать черновик','add','primary')
   else if(!done) actions=button('check','Проверить подключения','link','primary')
+  if(phoneData()) actions+=button('phone',draft?'Проверить на iPhone':'Создать на iPhone','notes',draft?'':'primary')
   if(pick?.tracks.length) actions+=button('copy','Скопировать ссылки','link')
   const badge=!s?'Apple Music':!pick?'Первый выпуск':draft?'Черновик':pick.playlistId?'В Apple Music':'Опубликовано в панели'
   return `<section class="hero"><div class="art"><img src="${esc(cover())}" alt="Обложка 4oniongore" width="300" height="300">${s?square('art','Обложка','camera'):''}</div>
@@ -210,7 +232,8 @@ function settings(){
     }).join('')}
     <div class="links">${external(repo+'/actions','Запуски Actions')}${external(repo+'#readme','Установка')}</div></section>
     <section class="box"><h2>Публикация</h2><form id="config">
-      <label>Режим<select id="mode"><option value="links" ${auto?'':'selected'}>Только ссылки в панели</option><option value="music" ${auto?'selected':''}>Плейлист в Apple Music</option></select></label>
+      <label>Режим<select id="mode"><option value="links" ${auto?'':'selected'}>iPhone · Быстрые команды и ссылки</option><option value="music" ${auto?'selected':''}>Напрямую через MusicKit</option></select></label>
+      <p class="sub">Без Apple Developer плейлист создаёт ваш iPhone. ${external(guide,'Настроить команду')}</p>
       <label>Регион учётной записи Apple<input type="text" id="region" maxlength="2" minlength="2" required pattern="[a-zA-Z]{2}" value="${esc(s.region.toUpperCase())}"></label>
       <p class="sub">Две латинские буквы, например RU, KZ или US. Изменение режима или региона удалит текущий черновик и включит паузу.</p>
       <h3>Два плейлиста сохранений</h3>
@@ -337,6 +360,7 @@ document.addEventListener('click',async e=>{
       case 'logout':if(!edits.size||confirm('Выйти без сохранения оценок?'))logout();break
       case 'settings':location.hash='settings';break
       case 'refresh':await refresh();toast('Данные обновлены');break
+      case 'phone':phoneDialog();break
       case 'artist':rate(issue().tracks[index].artists[artist]);break
       case 'rate':change(activeArtist,Number(value));break
       case 'edit':rate(name);break
@@ -358,7 +382,7 @@ document.addEventListener('click',async e=>{
           <label>Ссылка Apple Music на каждую песню или «Исполнитель — Трек», по одной строке<textarea id="items" rows="7"></textarea></label>
           <p>Вставьте список целиком. Пустое поле очистит текущие сохранения.</p><button class="primary">Заменить список</button></form>`);break
       case 'publish':
-        if(confirm((s.mode==='music'?'Создать плейлист в Apple Music':'Опубликовать ссылки только в панели')+'? Второй выпуск сегодня создать нельзя.'))
+        if(confirm((s.mode==='music'?'Создать плейлист в Apple Music':'Зафиксировать выпуск для быстрой команды на iPhone')+'? Второй выпуск сегодня создать нельзя.'))
           await dispatch('publish',{id:issue().id})
         break
       case 'unlock':
@@ -366,7 +390,7 @@ document.addEventListener('click',async e=>{
           await dispatch('unlock',{id:s.pending.id})
         break
       case 'resume':
-        if(confirm('Включить ежедневный выпуск '+(s.mode==='music'?'в Apple Music':'ссылок в панели')+'?')) await dispatch('resume')
+        if(confirm('Включить ежедневный выпуск '+(s.mode==='music'?'в Apple Music':'для быстрой команды на iPhone')+'?')) await dispatch('resume')
         break
       case 'check':case 'sync':case 'draft':case 'rebuild':case 'pause':case 'recover':
         await dispatch(action);break
