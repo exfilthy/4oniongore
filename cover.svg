@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0.82" y2="1"><stop stop-color="#ff825b"/><stop offset=".48" stop-color="#ff3d5d"/><stop offset="1" stop-color="#ca0c47"/></linearGradient>
+    <path id="ring" d="M-65 -229C-12 -251 17 -242 60 -180C114 -103 240 -124 228 -5C219 89 146 197 38 216C-72 235 -163 205 -219 111C-270 28 -203 -61 -155 -115C-112 -162 -115 -211 -65 -229Z"/>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#s)"/>
+  <g transform="translate(296 304) scale(1.09)" fill="none" stroke="#1b0c1a">
+    <use href="#ring" transform="translate(0.00 0.00) rotate(18.00) scale(1.000)" stroke-width="3.20"/>
+    <use href="#ring" transform="translate(1.19 -0.71) rotate(14.71) scale(0.981)" stroke-width="3.37"/>
+    <use href="#ring" transform="translate(2.38 -1.43) rotate(11.43) scale(0.963)" stroke-width="3.56"/>
+    <use href="#ring" transform="translate(3.57 -2.14) rotate(8.14) scale(0.944)" stroke-width="3.74"/>
+    <use href="#ring" transform="translate(4.76 -2.86) rotate(4.86) scale(0.926)" stroke-width="3.93"/>
+    <use href="#ring" transform="translate(5.95 -3.57) rotate(1.57) scale(0.907)" stroke-width="4.13"/>
+    <use href="#ring" transform="translate(7.14 -4.29) rotate(-1.71) scale(0.889)" stroke-width="4.33"/>
+    <use href="#ring" transform="translate(8.33 -5.00) rotate(-5.00) scale(0.870)" stroke-width="4.54"/>
+    <use href="#ring" transform="translate(9.52 -5.71) rotate(-8.29) scale(0.851)" stroke-width="4.75"/>
+    <use href="#ring" transform="translate(10.71 -6.43) rotate(-11.57) scale(0.833)" stroke-width="4.97"/>
+    <use href="#ring" transform="translate(11.90 -7.14) rotate(-14.86) scale(0.814)" stroke-width="5.18"/>
+    <use href="#ring" transform="translate(13.10 -7.86) rotate(-18.14) scale(0.796)" stroke-width="5.40"/>
+    <use href="#ring" transform="translate(14.29 -8.57) rotate(-21.43) scale(0.777)" stroke-width="5.63"/>
+    <use href="#ring" transform="translate(15.48 -9.29) rotate(-24.71) scale(0.759)" stroke-width="5.85"/>
+    <use href="#ring" transform="translate(16.67 -10.00) rotate(-28.00) scale(0.740)" stroke-width="6.08"/>
+    <use href="#ring" transform="translate(17.86 -10.71) rotate(-31.29) scale(0.721)" stroke-width="6.31"/>
+    <use href="#ring" transform="translate(19.05 -11.43) rotate(-34.57) scale(0.703)" stroke-width="6.54"/>
+    <use href="#ring" transform="translate(20.24 -12.14) rotate(-37.86) scale(0.684)" stroke-width="6.77"/>
+    <use href="#ring" transform="translate(21.43 -12.86) rotate(-41.14) scale(0.666)" stroke-width="7.00"/>
+    <use href="#ring" transform="translate(22.62 -13.57) rotate(-44.43) scale(0.647)" stroke-width="7.24"/>
+    <use href="#ring" transform="translate(23.81 -14.29) rotate(-47.71) scale(0.629)" stroke-width="7.47"/>
+    <use href="#ring" transform="translate(25.00 -15.00) rotate(-51.00) scale(0.610)" stroke-width="7.70"/>
+    <use href="#ring" transform="translate(26.19 -15.71) rotate(-54.29) scale(0.591)" stroke-width="7.94"/>
+    <use href="#ring" transform="translate(27.38 -16.43) rotate(-57.57) scale(0.573)" stroke-width="8.18"/>
+    <use href="#ring" transform="translate(28.57 -17.14) rotate(-60.86) scale(0.554)" stroke-width="8.41"/>
+    <use href="#ring" transform="translate(29.76 -17.86) rotate(-64.14) scale(0.536)" stroke-width="8.65"/>
+    <use href="#ring" transform="translate(30.95 -18.57) rotate(-67.43) scale(0.517)" stroke-width="8.89"/>
+    <use href="#ring" transform="translate(32.14 -19.29) rotate(-70.71) scale(0.499)" stroke-width="9.13"/>
+    <use href="#ring" transform="translate(33.33 -20.00) rotate(-74.00) scale(0.480)" stroke-width="9.37"/>
+    <use href="#ring" transform="translate(34.52 -20.71) rotate(-77.29) scale(0.461)" stroke-width="9.62"/>
+    <use href="#ring" transform="translate(35.71 -21.43) rotate(-80.57) scale(0.443)" stroke-width="9.87"/>
+    <use href="#ring" transform="translate(36.90 -22.14) rotate(-83.86) scale(0.424)" stroke-width="10.13"/>
+    <use href="#ring" transform="translate(38.10 -22.86) rotate(-87.14) scale(0.406)" stroke-width="10.40"/>
+    <use href="#ring" transform="translate(39.29 -23.57) rotate(-90.43) scale(0.387)" stroke-width="10.68"/>
+    <use href="#ring" transform="translate(40.48 -24.29) rotate(-93.71) scale(0.369)" stroke-width="10.97"/>
+    <use href="#ring" transform="translate(41.67 -25.00) rotate(-97.00) scale(0.350)" stroke-width="11.29"/>
+    <use href="#ring" transform="translate(42.86 -25.71) rotate(-100.29) scale(0.331)" stroke-width="11.62"/>
+    <use href="#ring" transform="translate(44.05 -26.43) rotate(-103.57) scale(0.313)" stroke-width="11.98"/>
+    <use href="#ring" transform="translate(45.24 -27.14) rotate(-106.86) scale(0.294)" stroke-width="12.38"/>
+    <use href="#ring" transform="translate(46.43 -27.86) rotate(-110.14) scale(0.276)" stroke-width="12.82"/>
+    <use href="#ring" transform="translate(47.62 -28.57) rotate(-113.43) scale(0.257)" stroke-width="13.31"/>
+    <use href="#ring" transform="translate(48.81 -29.29) rotate(-116.71) scale(0.239)" stroke-width="13.88"/>
+    <use href="#ring" transform="translate(50.00 -30.00) rotate(-120.00) scale(0.220)" stroke-width="14.55"/>
+  </g>
+  <rect width="600" height="600" opacity=".19" filter="url(#grain)"/>
+  <g fill="#1b0c1a" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="26" y="46" font-size="28" letter-spacing="-1">4oniongore</text>
+    <text x="573" y="43" text-anchor="end" font-size="13" letter-spacing="2">DAILY MIX</text>
+    <text x="28" y="572" font-size="14" letter-spacing="3">YLEMET CODE</text>
+  </g>
+  <path stroke="#1b0c1a" stroke-width="3" d="M522 554h50m-50 6h50m-50 6h50m-50 6h50"/>
+</svg>

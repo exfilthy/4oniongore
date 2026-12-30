@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>4oniongore · Подключить Apple Music</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="authorize.js"></script>
+  <script defer src="https://js-cdn.music.apple.com/musickit/v3/musickit.js"></script>
+</head>
+<body>
+  <main class="auth">
+    <a class="brand" href="./"><img src="icon.svg" width="32" height="32" alt="">4oniongore</a>
+    <section class="box">
+      <h1>Подключить Apple Music</h1>
+      <p>Откройте эту страницу на личном устройстве. Вставьте временный код из файла web-token.txt. Ключ .p8 и токен GitHub сюда вводить нельзя.</p>
+      <label>Код для MusicKit<input type="password" id="jwt" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+      <button id="prepare" class="primary" disabled>Подготовить вход</button>
+      <button id="authorize" class="primary" hidden>Войти через Apple</button>
+      <p id="result" role="status">Загружается MusicKit…</p>
+      <div id="ready" hidden>
+        <label>Music User Token<input id="user" type="password" readonly autocomplete="off"></label>
+        <button id="copy" class="primary">Скопировать</button>
+        <button id="clear">Очистить поля</button>
+        <p>Сохраните значение в секрете <b>APPLE_USER_TOKEN</b> приватного репозитория и закройте страницу.</p>
+      </div>
+      <p><a class="text" href="https://github.com/exfilthy/4oniongore-engine#readme" rel="noopener noreferrer" target="_blank">Инструкция по установке</a></p>
+    </section>
+  </main>
+</body>
+</html>

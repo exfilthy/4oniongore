@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111113">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>4oniongore · Подборка</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="#today"><img src="icon.svg" width="32" height="32" alt="">4oniongore</a>
+    <nav aria-label="Разделы">
+      <a href="#today" data-icon="disc">Подборка</a>
+      <a href="#ratings" data-icon="heart">Оценки</a>
+      <a href="#stats" data-icon="bars">Статистика</a>
+      <a href="#settings" data-icon="gear">Настройки</a>
+    </nav>
+    <footer><a class="help" href="https://github.com/exfilthy/4oniongore-engine#readme" data-icon="book" target="_blank" rel="noopener">Инструкция</a><small>YLEMET CODE</small></footer>
+  </aside>
+  <main>
+    <header>
+      <h1 id="page">Подборка</h1>
+      <div id="account"></div>
+    </header>
+    <div id="busy" role="status" hidden></div>
+    <div id="content"></div>
+    <noscript>Включите JavaScript, чтобы открыть панель.</noscript>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="modal-heading"><div id="modal"></div></dialog>
+  <input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+</body>
+</html>
